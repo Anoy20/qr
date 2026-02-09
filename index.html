@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QR Code Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f4f7;
+      display: flex;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .box {
+      background: #fff;
+      padding: 24px;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    select, input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+
+    #qrcode {
+      margin-top: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>QR Code Generator</h2>
+
+  <select id="type">
+    <option value="link">Link QR</option>
+    <option value="video">Video QR</option>
+  </select>
+
+  <input id="value" placeholder="Paste link or video URL">
+
+  <button onclick="makeQR()">Generate QR</button>
+
+  <div id="qrcode"></div>
+</div>
+
+<script>
+function makeQR() {
+  const qr = document.getElementById("qrcode");
+  qr.innerHTML = "";
+
+  const type = document.getElementById("type").value;
+  const value = document.getElementById("value").value.trim();
+
+  if (!value) {
+    alert("Enter a valid URL");
+    return;
+  }
+
+  let finalURL = value;
+
+  if (type === "video") {
+    finalURL =
+      window.location.origin +
+      window.location.pathname.replace("index.html", "") +
+      "player.html?video=" +
+      encodeURIComponent(value);
+  }
+
+  new QRCode(qr, {
+    text: finalURL,
+    width: 200,
+    height: 200,
+    correctLevel: QRCode.CorrectLevel.H
+  });
+}
+</script>
+
+</body>
+</html>
